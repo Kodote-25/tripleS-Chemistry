@@ -54,6 +54,16 @@ th, td {
   height: 45px; padding: 2px; overflow-wrap: anywhere;
 }
 thead th { background: var(--toolbar-bg); }
+/* 멤버 상징 로고 칸 */
+.diagonal-cell {
+  background-color: #f0f0f0 !important;
+  transition: background-color .2s;
+}
+
+/* 다크모드 상징 로고 칸 */
+:root[data-theme="dark"] .diagonal-cell {
+  background-color: #25252d !important;
+}
 th img, td img { width: 100%; height: 100%; object-fit: contain; display: block; }
 thead th:first-child { width: 54px; }
 tbody th { width: 54px; }
