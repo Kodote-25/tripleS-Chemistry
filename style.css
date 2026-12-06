@@ -1,122 +1,627 @@
-/* 기본 테마 */
+/* =========================================================
+   tripleS Chemistry — Purple Edition
+   기존 HTML / JavaScript 기능과 호환되는 디자인 전용 CSS
+   ========================================================= */
+
+/* ---------- 테마 색상 ---------- */
 :root {
   color-scheme: light;
-  --page-bg: #ffffff;
-  --text: #171717;
-  --panel-bg: #ffffff;
-  --border: #222222;
-  --toolbar-bg: #f4f4f6;
-  --accent: #6c5ce7;
+  --page-bg: #f7f4ff;
+  --page-bg-2: #eee8ff;
+  --text: #211a35;
+  --muted: #756b8e;
+  --panel-bg: rgba(255, 255, 255, 0.92);
+  --panel-solid: #ffffff;
+  --border: #ded5f4;
+  --toolbar-bg: rgba(255, 255, 255, 0.78);
+  --accent: #7651d6;
+  --accent-strong: #5c35bd;
+  --accent-soft: #eee7ff;
+  --cell-hover: #f0eaff;
+  --shadow: 0 12px 34px rgba(74, 48, 130, 0.10);
+  --shadow-strong: 0 20px 60px rgba(40, 24, 78, 0.22);
 }
+
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page-bg: #15151a;
-  --text: #f2f2f5;
-  --panel-bg: #222229;
-  --border: #777780;
-  --toolbar-bg: #292932;
-  --accent: #b6a8ff;
+  --page-bg: #100e18;
+  --page-bg-2: #1c1630;
+  --text: #f5f0ff;
+  --muted: #b4a9ce;
+  --panel-bg: rgba(35, 29, 52, 0.94);
+  --panel-solid: #241e35;
+  --border: #51436f;
+  --toolbar-bg: rgba(37, 30, 55, 0.88);
+  --accent: #b49aff;
+  --accent-strong: #9a79f0;
+  --accent-soft: #35294f;
+  --cell-hover: #382b53;
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+  --shadow-strong: 0 20px 60px rgba(0, 0, 0, 0.48);
 }
-* { box-sizing: border-box; }
+
+/* ---------- 기본 화면 ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: Arial, "Malgun Gothic", sans-serif;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
   margin: 0;
-  padding: 18px;
-  background: var(--page-bg);
+  padding: 28px 22px 42px;
+  overflow-x: hidden;
+  font-family: Arial, "Malgun Gothic", "맑은 고딕", sans-serif;
   color: var(--text);
-  transition: background-color .2s, color .2s;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(167, 133, 255, 0.20), transparent 34%),
+    radial-gradient(ellipse at 92% 8%, rgba(213, 174, 255, 0.20), transparent 30%),
+    linear-gradient(145deg, var(--page-bg), var(--page-bg-2));
+  transition: background .25s ease, color .25s ease;
 }
-.page-title { text-align: center; margin: 8px 0 18px; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--accent) 1px, transparent 0);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+}
+
+/* ---------- 페이지 제목 ---------- */
+.page-title {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px auto 24px;
+  padding: 5px 18px 12px;
+  text-align: center;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.25;
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  color: var(--accent-strong);
+  background: linear-gradient(100deg, #5834b4 5%, #9b6be9 52%, #6846c7 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme="dark"] .page-title {
+  background: linear-gradient(100deg, #c9b5ff 5%, #a98af5 52%, #e1caff 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.page-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 58%;
+  height: 3px;
+  border-radius: 99px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+/* ---------- 검색 / 기능 도구 영역 ---------- */
 .toolbar {
-  display: flex; justify-content: center; align-items: center;
-  flex-wrap: wrap; gap: 10px; margin: 0 auto 16px;
-  max-width: 900px; padding: 12px;
-  background: var(--toolbar-bg); border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: min(100%, 1040px);
+  margin: 0 auto 22px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--toolbar-bg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
-.search-wrap { display: flex; gap: 8px; flex: 1 1 260px; }
+
+.search-wrap {
+  display: flex;
+  flex: 1 1 300px;
+  gap: 8px;
+  min-width: 0;
+}
+
 #chemistrySearch {
-  width: 100%; min-width: 0; padding: 11px 13px;
-  border: 1px solid #aaa; border-radius: 8px; font-size: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  outline: none;
+  color: var(--text);
+  background: var(--panel-solid);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
+
+#chemistrySearch::placeholder {
+  color: var(--muted);
+  opacity: .85;
+}
+
+#chemistrySearch:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
 .toolbar button {
-  border: 0; border-radius: 8px; padding: 11px 14px;
-  background: var(--accent); color: white; cursor: pointer;
-  font-weight: 700;
-}
-#searchStatus { width: 100%; text-align: center; font-size: 13px; }
-.table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table {
-  width: 100%; min-width: 1100px; border-collapse: collapse;
-  table-layout: fixed;
-}
-th, td {
-  text-align: center; font-size: 10px; border: 1px solid var(--border);
-  height: 45px; padding: 2px; overflow-wrap: anywhere;
-}
-thead th { background: var(--toolbar-bg); }
-/* 멤버 상징 로고 칸 */
-.diagonal-cell {
-  background-color: #f0f0f0 !important;
-  transition: background-color .2s;
+  min-height: 42px;
+  padding: 11px 16px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 5px 13px rgba(104, 70, 199, .20);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
 }
 
-/* 다크모드 상징 로고 칸 */
-:root[data-theme="dark"] .diagonal-cell {
-  background-color: #25252d !important;
+.toolbar button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(104, 70, 199, .28);
+  filter: brightness(1.06);
 }
-th img, td img { width: 100%; height: 100%; object-fit: contain; display: block; }
-thead th:first-child { width: 54px; }
-tbody th { width: 54px; }
-td:not(.empty-cell) { cursor: pointer; }
-td:not(.empty-cell):hover { outline: 2px solid var(--accent); outline-offset: -2px; }
-.empty-cell { background: #ffffff !important; color: #171717 !important; }
-:root[data-theme="dark"] .empty-cell { background: #050505 !important; color: #f2f2f5 !important; }
 
-/* 테마 전환 아이콘 버튼 */
+.toolbar button:active {
+  transform: translateY(0);
+}
+
+#clearSearch {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] #clearSearch {
+  color: #e3d8ff;
+}
+
 #themeToggle {
-  width: 42px;
-  height: 42px;
-  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 21px;
-  line-height: 1;
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border-radius: 50%;
+  font-size: 19px;
 }
-td img { pointer-events: none; }
-.chemistry-match { background: #fff0a8 !important; color: #222 !important; }
-:root[data-theme="dark"] .chemistry-match { background: #66551d !important; color: #fff !important; }
+
+#searchStatus {
+  width: 100%;
+  min-height: 18px;
+  margin-top: 1px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- 케미 매트릭스 ---------- */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  padding: 5px 3px 14px;
+  border-radius: 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: var(--accent) var(--accent-soft);
+  scrollbar-width: thin;
+}
+
+.table-container::-webkit-scrollbar {
+  height: 10px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  border-radius: 99px;
+  background: var(--accent-soft);
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  border: 2px solid var(--accent-soft);
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+table {
+  width: 100%;
+  min-width: 1100px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px;
+  color: var(--text);
+}
+
+th,
+td {
+  height: 47px;
+  padding: 3px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 10px;
+  line-height: 1.35;
+  transition:
+    background-color .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease,
+    transform .18s ease;
+}
+
+thead th {
+  position: relative;
+  background: var(--toolbar-bg);
+  border-color: var(--border);
+  box-shadow: 0 3px 9px rgba(63, 42, 108, .08);
+}
+
+thead th:first-child,
+tbody th {
+  width: 56px;
+  background: var(--panel-solid);
+  border-color: var(--border);
+}
+
+thead th img,
+tbody th img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 48px;
+  margin: auto;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+tbody th {
+  position: relative;
+  box-shadow: 2px 0 8px rgba(63, 42, 108, .08);
+}
+
+td:not(.empty-cell) {
+  cursor: pointer;
+  background: var(--panel-bg);
+}
+
+td:not(.empty-cell):hover {
+  position: relative;
+  z-index: 1;
+  border-color: var(--accent);
+  background: var(--cell-hover);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent),
+              0 5px 12px rgba(92, 53, 189, .12);
+  transform: translateY(-1px);
+}
+
+/* 멤버 상징 로고 칸: 현재 HTML의 인라인 배경색도 함께 처리 */
+td:has(img[src*="상징로고/"]),
+td[style*="#f0f0f0"] {
+  background: #eee9f8 !important;
+  border-color: #d6c9ee;
+}
+
+:root[data-theme="dark"] td:has(img[src*="상징로고/"]),
+:root[data-theme="dark"] td[style*="#f0f0f0"] {
+  background: #292337 !important;
+  border-color: #55466f;
+}
+
+td:has(img[src*="상징로고/"]) img {
+  max-width: 90%;
+  max-height: 90%;
+}
+
+/* 케미가 없는 칸은 기존처럼 검정색 유지 */
+.empty-cell {
+  background: #000 !important;
+  color: #000 !important;
+  border-color: #222 !important;
+  cursor: default !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .empty-cell {
+  background: #050505 !important;
+  color: #050505 !important;
+  border-color: #252525 !important;
+}
+
+/* 일부 특별 표시 셀 */
+.cross-cell {
+  background: #f0e8ff !important;
+  color: #5634a9;
+  font-weight: 800;
+}
+
+:root[data-theme="dark"] .cross-cell {
+  background: #3a2c55 !important;
+  color: #e4d7ff;
+}
+
+/* 검색 결과 강조 */
+.chemistry-match {
+  background: #ffe7a3 !important;
+  color: #332300 !important;
+  border-color: #e5b94f !important;
+  box-shadow: inset 0 0 0 1px rgba(180, 123, 0, .22);
+}
+
+:root[data-theme="dark"] .chemistry-match {
+  background: #66501b !important;
+  color: #fff4d0 !important;
+  border-color: #a98737 !important;
+}
+
+td img {
+  pointer-events: none;
+}
+
+.member-image {
+  cursor: pointer;
+}
+
+/* ---------- 케미 상세 모달 ---------- */
 .modal {
-  display: none; position: fixed; z-index: 1000; inset: 0;
-  background: rgba(0,0,0,.68); justify-content: center; align-items: center;
-  padding: 16px;
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(14, 9, 27, .72);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
 }
+
 .modal-content {
-  position: relative; background: var(--panel-bg); color: var(--text);
-  padding: 22px; width: min(900px, 94vw); max-height: 90vh;
-  overflow-y: auto; border-radius: 14px; text-align: center;
+  position: relative;
+  width: min(920px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px 30px 30px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 38%),
+    var(--panel-solid);
+  box-shadow: var(--shadow-strong);
+  text-align: center;
+  animation: chemistryModalIn .22s ease-out;
 }
+
+@keyframes chemistryModalIn {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#chemistryTitle {
+  margin: 4px 38px 16px;
+  color: var(--accent-strong);
+  font-size: clamp(21px, 3vw, 29px);
+  line-height: 1.35;
+  font-weight: 900;
+  letter-spacing: -.6px;
+}
+
+:root[data-theme="dark"] #chemistryTitle {
+  color: #c7b2ff;
+}
+
 .modal-content img {
-  max-width: min(75%, 650px); max-height: 55vh;
-  object-fit: contain; margin: 15px auto; display: block; border-radius: 8px;
+  display: block;
+  max-width: min(78%, 680px);
+  max-height: 55vh;
+  margin: 16px auto 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  object-fit: contain;
+  box-shadow: 0 10px 28px rgba(30, 18, 58, .15);
 }
-#chemistryDescription { line-height: 1.7; overflow-wrap: anywhere; }
-#chemistryLinks a, .highlight { color: var(--accent); font-weight: 700; }
-#chemistryLinks a { display: block; margin: 8px; }
+
+#chemistryDescription {
+  margin: 18px auto;
+  max-width: 780px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+#chemistryLinks {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+#chemistryLinks a,
+.highlight {
+  color: var(--accent-strong);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+:root[data-theme="dark"] #chemistryLinks a,
+:root[data-theme="dark"] .highlight {
+  color: #c7b2ff;
+}
+
+#chemistryLinks a {
+  display: inline-block;
+  margin: 6px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  transition: transform .18s ease, background .18s ease;
+}
+
+#chemistryLinks a:hover {
+  transform: translateY(-2px);
+  background: var(--cell-hover);
+}
+
 .close {
-  position: sticky; top: 0; float: right; font-size: 28px;
-  line-height: 1; font-weight: bold; cursor: pointer; z-index: 2;
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: -8px -8px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--accent-soft);
+  font-size: 25px;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease;
 }
-.member-image { cursor: pointer; }
+
+.close:hover {
+  transform: rotate(90deg);
+  background: var(--cell-hover);
+}
+
+/* ---------- 모바일 ---------- */
 @media (max-width: 768px) {
-  body { padding: 9px; }
-  .page-title { font-size: 20px; }
-  .toolbar { padding: 9px; gap: 8px; }
-  table { min-width: 1000px; }
-  th, td { height: 38px; font-size: 9px; padding: 1px; }
-  thead th:first-child, tbody th { width: 42px; }
-  thead th img, tbody th img { width: 38px; height: 38px; margin: auto; }
-  .modal-content { padding: 16px; width: 96vw; }
-  .modal-content img { max-width: 95%; max-height: 48vh; }
+  body {
+    padding: 18px 9px 28px;
+  }
+
+  .page-title {
+    margin: 5px auto 18px;
+    font-size: 23px;
+  }
+
+  .toolbar {
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 11px;
+    border-radius: 15px;
+  }
+
+  .search-wrap {
+    flex-basis: 100%;
+  }
+
+  #chemistrySearch {
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+
+  .toolbar button {
+    min-height: 40px;
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  #themeToggle {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  table {
+    min-width: 1000px;
+  }
+
+  th,
+  td {
+    height: 39px;
+    padding: 2px 1px;
+    border-radius: 5px;
+    font-size: 9px;
+  }
+
+  thead th:first-child,
+  tbody th {
+    width: 44px;
+  }
+
+  thead th img,
+  tbody th img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .modal {
+    padding: 10px;
+  }
+
+  .modal-content {
+    width: 96vw;
+    max-height: 92vh;
+    padding: 19px 15px 22px;
+    border-radius: 17px;
+  }
+
+  #chemistryTitle {
+    margin: 4px 32px 13px;
+    font-size: 21px;
+  }
+
+  .modal-content img {
+    max-width: 96%;
+    max-height: 48vh;
+    margin: 12px auto 16px;
+    border-radius: 10px;
+  }
+
+  #chemistryDescription {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .close {
+    width: 33px;
+    height: 33px;
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
