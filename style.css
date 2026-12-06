@@ -1,6 +1,8 @@
+
 /* =========================================================
    tripleS Chemistry — Purple Edition
-   기존 HTML / JavaScript 기능과 호환되는 디자인 전용 CSS
+   디자인 전용 CSS
+   기존 HTML / JavaScript 기능 유지
    ========================================================= */
 
 /* ---------- 테마 색상 ---------- */
@@ -275,6 +277,7 @@ td {
     transform .18s ease;
 }
 
+/* 멤버 이미지 영역 */
 thead th {
   position: relative;
   background: var(--toolbar-bg);
@@ -305,43 +308,46 @@ tbody th {
   box-shadow: 2px 0 8px rgba(63, 42, 108, .08);
 }
 
-
-/* 케미명이 적힌 칸 */
+/* ---------- 모든 케미명 칸 ---------- */
 td:not(.empty-cell) {
   cursor: pointer;
-  color: #49336f;
+  color: #49336f !important;
   background: #f1ebfc;
   border-color: #ded2f2;
-  font-weight: 600;
+  font-family: Arial, "Malgun Gothic", "맑은 고딕", sans-serif !important;
+  font-size: 10px;
+  font-weight: 600 !important;
+  font-style: normal !important;
+  text-decoration: none !important;
 }
 
-/* 케미명 칸에 마우스를 올렸을 때 */
+/* 케미명 칸 마우스 효과 */
 td:not(.empty-cell):hover {
   position: relative;
   z-index: 1;
-  color: #38205f;
+  color: #49336f !important;
   border-color: #a98ae5;
   background: #e5d8fa;
-  box-shadow: 0 0 0 2px rgba(118, 81, 214, .18),
-              0 5px 12px rgba(92, 53, 189, .12);
+  box-shadow:
+    0 0 0 2px rgba(118, 81, 214, .18),
+    0 5px 12px rgba(92, 53, 189, .12);
   transform: translateY(-1px);
 }
 
-/* 다크모드 */
+/* 다크모드 케미명 */
 :root[data-theme="dark"] td:not(.empty-cell) {
-  color: #e7dcff;
+  color: #e7dcff !important;
   background: #302641;
   border-color: #51436f;
 }
 
 :root[data-theme="dark"] td:not(.empty-cell):hover {
-  color: #ffffff;
+  color: #e7dcff !important;
   background: #493765;
   border-color: #b49aff;
 }
 
-
-/* 멤버 상징 로고 칸: 현재 HTML의 인라인 배경색도 함께 처리 */
+/* ---------- 멤버 상징 로고 칸 ---------- */
 td:has(img[src*="상징로고/"]),
 td[style*="#f0f0f0"] {
   background: #eee9f8 !important;
@@ -359,8 +365,7 @@ td:has(img[src*="상징로고/"]) img {
   max-height: 90%;
 }
 
-
-/* 케미가 없는 칸 - 퍼플 테마 */
+/* ---------- 케미가 없는 칸 ---------- */
 .empty-cell {
   background: #e5def2 !important;
   color: #e5def2 !important;
@@ -369,39 +374,31 @@ td:has(img[src*="상징로고/"]) img {
   box-shadow: none !important;
 }
 
-/* 다크모드 */
 :root[data-theme="dark"] .empty-cell {
   background: #211a30 !important;
   color: #211a30 !important;
   border-color: #342847 !important;
 }
 
-/* 일부 특별 표시 셀 */
-.cross-cell {
-  background: #f0e8ff !important;
-  color: #5634a9;
-  font-weight: 800;
-}
-
-:root[data-theme="dark"] .cross-cell {
-  background: #3a2c55 !important;
-  color: #e4d7ff;
-}
-
-/* 검색 결과 강조 */
+/* ---------- 검색 결과 강조 ---------- */
+/* 글씨 색상은 일반 케미명과 동일하게 유지 */
 .chemistry-match {
   background: #ffe7a3 !important;
-  color: #332300 !important;
+  color: #49336f !important;
   border-color: #e5b94f !important;
+  font-weight: 600 !important;
+  font-style: normal !important;
+  text-decoration: none !important;
   box-shadow: inset 0 0 0 1px rgba(180, 123, 0, .22);
 }
 
 :root[data-theme="dark"] .chemistry-match {
   background: #66501b !important;
-  color: #fff4d0 !important;
+  color: #e7dcff !important;
   border-color: #a98737 !important;
 }
 
+/* 이미지 및 멤버 클릭 */
 td img {
   pointer-events: none;
 }
@@ -442,8 +439,14 @@ td img {
 }
 
 @keyframes chemistryModalIn {
-  from { opacity: 0; transform: translateY(12px) scale(.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 #chemistryTitle {
@@ -513,6 +516,7 @@ td img {
   background: var(--cell-hover);
 }
 
+/* 모달 닫기 버튼 */
 .close {
   position: sticky;
   top: 0;
@@ -592,6 +596,10 @@ td img {
     font-size: 9px;
   }
 
+  td:not(.empty-cell) {
+    font-size: 9px;
+  }
+
   thead th:first-child,
   tbody th {
     width: 44px;
@@ -638,6 +646,7 @@ td img {
   }
 }
 
+/* ---------- 움직임 최소화 설정 ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
