@@ -117,18 +117,20 @@ body::before {
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
 }
 
+
 /* ---------- 검색 / 기능 도구 영역 ---------- */
 .toolbar {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 10px;
-  width: min(100%, 1040px);
-  margin: 0 auto 22px;
-  padding: 15px;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 8px;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 13px;
   background: var(--toolbar-bg);
   box-shadow: var(--shadow);
   backdrop-filter: blur(14px);
@@ -137,23 +139,22 @@ body::before {
 
 .search-wrap {
   display: flex;
-  flex: 1 1 300px;
-  gap: 8px;
+  flex: 0 1 220px;
+  gap: 6px;
   min-width: 0;
 }
 
 #chemistrySearch {
-  width: 100%;
-  min-width: 0;
-  padding: 12px 15px;
+  width: 220px;
+  min-width: 120px;
+  padding: 8px 10px;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 8px;
   outline: none;
   color: var(--text);
   background: var(--panel-solid);
   font: inherit;
-  font-size: 14px;
-  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  font-size: 12px;
 }
 
 #chemistrySearch::placeholder {
@@ -163,32 +164,25 @@ body::before {
 
 #chemistrySearch:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .toolbar button {
-  min-height: 42px;
-  padding: 11px 16px;
+  min-height: 34px;
+  padding: 7px 11px;
   border: 1px solid transparent;
-  border-radius: 11px;
+  border-radius: 8px;
   color: #fff;
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  box-shadow: 0 5px 13px rgba(104, 70, 199, .20);
   font: inherit;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 800;
   cursor: pointer;
-  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  transition: transform .18s ease, box-shadow .18s ease;
 }
 
 .toolbar button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(104, 70, 199, .28);
-  filter: brightness(1.06);
-}
-
-.toolbar button:active {
-  transform: translateY(0);
+  transform: translateY(-1px);
 }
 
 #clearSearch {
@@ -206,23 +200,24 @@ body::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  width: 44px;
-  height: 44px;
+  min-width: 34px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border-radius: 50%;
-  font-size: 19px;
+  font-size: 15px;
 }
 
 #searchStatus {
   width: 100%;
-  min-height: 18px;
+  min-height: 15px;
   margin-top: 1px;
   color: var(--muted);
-  text-align: center;
-  font-size: 12px;
+  text-align: left;
+  font-size: 11px;
   font-weight: 600;
 }
+
 
 /* ---------- 케미 매트릭스 ---------- */
 .table-container {
@@ -572,34 +567,38 @@ td img {
     font-size: 23px;
   }
 
-  .toolbar {
-    gap: 8px;
-    margin-bottom: 15px;
-    padding: 11px;
-    border-radius: 15px;
-  }
+.toolbar {
+  justify-content: flex-start;
+  width: 100%;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 8px;
+}
 
-  .search-wrap {
-    flex-basis: 100%;
-  }
+.search-wrap {
+  flex: 1 1 150px;
+}
 
-  #chemistrySearch {
-    padding: 11px 12px;
-    font-size: 13px;
-  }
+#chemistrySearch {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 9px;
+  font-size: 12px;
+}
 
-  .toolbar button {
-    min-height: 40px;
-    padding: 10px 13px;
-    font-size: 12px;
-  }
+.toolbar button {
+  min-height: 34px;
+  padding: 7px 9px;
+  font-size: 11px;
+}
 
-  #themeToggle {
-    width: 40px;
-    min-width: 40px;
-    height: 40px;
-    font-size: 18px;
-  }
+#themeToggle {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  font-size: 15px;
+}
+
 
   table {
     min-width: 1000px;
