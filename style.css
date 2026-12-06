@@ -285,11 +285,26 @@ thead th {
   box-shadow: 0 3px 9px rgba(63, 42, 108, .08);
 }
 
+
+/* 상단 및 왼쪽 멤버 이미지 배경 */
+thead th,
+tbody th {
+  background: #eee8fa;
+  border-color: #d8cbea;
+}
+
 thead th:first-child,
 tbody th {
   width: 56px;
-  background: var(--panel-solid);
-  border-color: var(--border);
+  background: #e9e1f6;
+  border-color: #d8cbea;
+}
+
+/* 다크모드 */
+:root[data-theme="dark"] thead th,
+:root[data-theme="dark"] tbody th {
+  background: #292238;
+  border-color: #51436f;
 }
 
 thead th img,
