@@ -277,6 +277,7 @@ td {
     transform .18s ease;
 }
 
+
 /* 멤버 이미지 영역 */
 thead th {
   position: relative;
@@ -285,27 +286,28 @@ thead th {
   box-shadow: 0 3px 9px rgba(63, 42, 108, .08);
 }
 
-
 /* 상단 및 왼쪽 멤버 이미지 배경 */
 thead th,
 tbody th {
-  background: #eee8fa;
-  border-color: #d8cbea;
+  background: #f7f4fc;
+  border-color: #e9e1f5;
 }
 
 thead th:first-child,
 tbody th {
   width: 56px;
-  background: #e9e1f6;
-  border-color: #d8cbea;
+  background: #f3eefb;
+  border-color: #e9e1f5;
 }
 
-/* 다크모드 */
+
+/* 다크모드 - 상단 및 왼쪽 멤버 이미지 배경 */
 :root[data-theme="dark"] thead th,
 :root[data-theme="dark"] tbody th {
-  background: #292238;
-  border-color: #51436f;
+  background: #493b63 !important;
+  border-color: #75628f !important;
 }
+
 
 thead th img,
 tbody th img {
