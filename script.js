@@ -1,5 +1,7 @@
- // 멤버별 나무위키 링크 모음 
-document.addEventListener("DOMContentLoaded", function () {
+ // 케미 이름 팝업 함수 (기존 팝업 잘 작동한다고 하셔서 그대로 둠)
+
+
+  // 멤버별 나무위키 링크
 const memberLinks = {
   "윤서연": "https://namu.wiki/w/%EC%9C%A4%EC%84%9C%EC%97%B0",
   "정혜린": "https://namu.wiki/w/%EC%A0%95%ED%98%9C%EB%A6%B0", 
@@ -27,21 +29,68 @@ const memberLinks = {
   "지연": "https://namu.wiki/w/%EC%A7%80%EC%97%B0(tripleS)",
 };
 
- Object.keys(memberLinks).forEach(name => {
-    const imgs = document.querySelectorAll(`img[alt="${name}"]`);
-    imgs.forEach(img => {
-      img.style.cursor = "pointer";
-      img.addEventListener("click", function (event) {
-        event.stopPropagation(); // 케미 팝업과 충돌 방지
-        window.open(memberLinks[name], "_blank");
+document.addEventListener("DOMContentLoaded", () => {
+  // 상단/하단 멤버 사진을 누르면 해당 멤버의 나무위키로 이동
+  document.querySelectorAll('thead img[alt], tbody th img[alt]').forEach(img => {
+    const name = img.alt.trim();
+    if (memberLinks[name]) {
+      img.classList.add("member-image");
+      img.addEventListener("click", event => {
+        event.stopPropagation();
+        window.open(memberLinks[name], "_blank", "noopener,noreferrer");
       });
-    });
+    }
+  });
+
+  // 다크모드
+  const themeButton = document.getElementById("themeToggle");
+  const savedTheme = localStorage.getItem("tripleSTheme");
+  if (savedTheme === "dark") document.documentElement.dataset.theme = "dark";
+  const updateThemeButton = () => {
+    if (themeButton) themeButton.textContent =
+      document.documentElement.dataset.theme === "dark" ? "라이트모드" : "다크모드";
+  };
+  updateThemeButton();
+  themeButton?.addEventListener("click", () => {
+    const isDark = document.documentElement.dataset.theme !== "dark";
+    if (isDark) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    localStorage.setItem("tripleSTheme", isDark ? "dark" : "light");
+    updateThemeButton();
+  });
+
+  // 케미명 검색: 일치하는 셀을 강조하고 첫 결과로 이동
+  const searchInput = document.getElementById("chemistrySearch");
+  const searchButton = document.getElementById("searchButton");
+  const clearButton = document.getElementById("clearSearch");
+  const status = document.getElementById("searchStatus");
+  const cells = Array.from(document.querySelectorAll("tbody td[onclick^='openChemistryName']"));
+  const runSearch = () => {
+    const query = (searchInput?.value || "").trim().toLocaleLowerCase();
+    cells.forEach(cell => cell.classList.remove("chemistry-match"));
+    if (!query) {
+      if (status) status.textContent = "케미명을 검색해 보세요.";
+      return;
+    }
+    const matches = cells.filter(cell => cell.textContent.trim().toLocaleLowerCase().includes(query));
+    matches.forEach(cell => cell.classList.add("chemistry-match"));
+    if (status) status.textContent = matches.length
+      ? `검색 결과 ${matches.length}개를 찾았습니다.`
+      : "검색 결과가 없습니다.";
+    if (matches[0]) matches[0].scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+  };
+  searchButton?.addEventListener("click", runSearch);
+  searchInput?.addEventListener("keydown", event => {
+    if (event.key === "Enter") runSearch();
+  });
+  clearButton?.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
+    cells.forEach(cell => cell.classList.remove("chemistry-match"));
+    if (status) status.textContent = "검색이 초기화되었습니다.";
   });
 });
-// 케미 이름 팝업 함수 (기존 팝업 잘 작동한다고 하셔서 그대로 둠)
 
-
-  // 케미 설명 객체
+// 케미 설명 객체
 const chemistryDescriptions = {
   "윤서연": {
     "윤서연과 정혜린의 케미명": {
@@ -1283,7 +1332,12 @@ const chemistryDescriptions = {
 
 // 모달 열기 함수
 function openChemistryName(person, chemistryName) {
-  const data = chemistryDescriptions[person][chemistryName];
+  const data = chemistryDescriptions[person]?.[chemistryName];
+  if (!data) {
+    console.warn("케미 설명 데이터를 찾을 수 없습니다:", person, chemistryName);
+    alert("아직 설명이 등록되지 않은 케미입니다.");
+    return;
+  }
 
   // 강조 + 링크 변환
   let formattedDescription = data.description.replace(/\*\*(.*?)\*\*/g, (match, p1) => {
@@ -1307,6 +1361,7 @@ function openChemistryName(person, chemistryName) {
         const a = document.createElement("a");
         a.href = url;
         a.target = "_blank";
+        a.rel = "noopener noreferrer";
         a.innerText = text;
         a.style.display = "block";
         linkDiv.appendChild(a);
@@ -1343,4 +1398,11 @@ document.querySelectorAll(".chemistry-item").forEach(item => {
     const chemistryName = item.dataset.chemistry;
     openChemistryName(person, chemistryName);
   });
+});
+// ESC 키로 모달 닫기
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    const modal = document.getElementById("chemistryModal");
+    if (modal) modal.style.display = "none";
+  }
 });

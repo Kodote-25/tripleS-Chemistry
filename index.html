@@ -4,145 +4,57 @@
 <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
 <title>트리플에스 케미명</title> 
-<style>
-body {
-  font-family: Arial, sans-serif;
-  padding: 15px;
-  margin: 0;
-}
+<link rel="stylesheet" href="style.css">
 
-/* PC 버전 (기본) */
-.table-container {
-  width: 100%;
-  overflow-x: auto; /* PC에서도 필요시 스크롤 */
-}
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-
-th, td {
-  text-align: center;
-  font-size: 10px;
-  border: 1px solid #000;
-  height: 45px;
-}
-
-th img, td img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* 모바일 전용 */
-@media screen and (max-width: 768px) {
-  table {
-    width: auto;
-    min-width: 800px; /* 필요시 가로 스크롤 */
-    table-layout: auto;
-  }
-
-  /* 1열과 1행 사진 크기 동일하게 */
-  th:first-child,
-  td:first-child,
-  th {
-    width: 40px; /* 열 폭 */
-    height: 40px; /* 셀 높이도 동일하게 */
-  }
-
-  /* 사진 크기 및 정렬 */
-  th:first-child img,
-  td:first-child img,
-  th img {
-    width: 40px;
-    height: 40px;
-    object-fit: contain; /* 비율 유지 */
-    display: block;
-    margin: auto; /* 가운데 정렬 */
-  }
-
-  th, td {
-    font-size: 9px;
-    padding: 2px;
-  }
-}
-
-/* ✅ 모달 스타일 (변경 없음) */
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.6);
-  justify-content: center;
-  align-items: center;
-}
-
-.modal-content {
-  background: #fff;
-  padding: 20px;
-  max-width: 800px;
-  width: 90%;
-  border-radius: 8px;
-  text-align: center;
-}
-
-.modal-content img {
-  max-width: 75%;
-  margin: 15px auto;
-  display: block;
-  border-radius: 8px;
-}
-
-.close {
-  float: right;
-  font-size: 20px;
-  font-weight: bold;
-  cursor: pointer;
-}
-</style>
 
 </head>
 <body> 
-<h2 style="text-align:center;">트리플에스 케미명</h2>
+<h2 class="page-title">트리플에스 케미명</h2>
+<div class="toolbar">
+  <div class="search-wrap">
+    <input id="chemistrySearch" type="search" placeholder="케미명 검색 (예: 꼬꼬마즈, 계란즈)" aria-label="케미명 검색">
+    <button type="button" id="searchButton">검색</button>
+  </div>
+  <button type="button" id="clearSearch">초기화</button>
+  <button type="button" id="themeToggle" aria-label="다크모드 전환">다크모드</button>
+  <div id="searchStatus" aria-live="polite">케미명을 검색해 보세요.</div>
+</div>
 <div class="table-container">
   <table>
     <thead>
+      <tr>
         <th> <img src="Logo_of_tripleS.png"></th>
-        <th><img src="상단/1.png" alt="윤서연"  onclick="openMemberWiki('윤서연')" ></th>
-        <th><img src="상단/2.png" alt="정혜린" onclick="openMemberWiki('정혜린')" ></th>
+        <th><img src="상단/1.png" alt="윤서연" ></th>
+        <th><img src="상단/2.png" alt="정혜린" ></th>
         <th><img src="상단/3.png" alt="이지우" onclick="openMemberWiki('이지우') "></th>
-        <th><img src="상단/4.png" alt="김채연" onclick="openMemberWiki('김채연')"></th>
-        <th><img src="상단/5.png" alt="김유연" onclick="openMemberWiki('김유연')"></th>
-        <th><img src="상단/6.png" alt="김수민" onclick="openMemberWiki('김수민')"></th>
-        <th><img src="상단/7.png" alt="김나경" onclick="openMemberWiki('김나경')"></th>
-        <th><img src="상단/8.png" alt="공유빈" onclick="openMemberWiki('공유빈')"></th>
-        <th><img src="상단/9.png" alt="카에데" onclick="openMemberWiki('카에데')"></th>
-        <th><img src="상단/10.png" alt="서다현" onclick="openMemberWiki('서다현')"></th>
-        <th><img src="상단/11.png" alt="코토네" onclick="openMemberWiki('코토네')"></th>
-        <th><img src="상단/12.png" alt="곽연지" onclick="openMemberWiki('곽연지')"></th>
-        <th><img src="상단/13.png" alt="니엔" onclick="openMemberWiki('니엔')"></th>
+        <th><img src="상단/4.png" alt="김채연"></th>
+        <th><img src="상단/5.png" alt="김유연"></th>
+        <th><img src="상단/6.png" alt="김수민"></th>
+        <th><img src="상단/7.png" alt="김나경"></th>
+        <th><img src="상단/8.png" alt="공유빈"></th>
+        <th><img src="상단/9.png" alt="카에데"></th>
+        <th><img src="상단/10.png" alt="서다현"></th>
+        <th><img src="상단/11.png" alt="코토네"></th>
+        <th><img src="상단/12.png" alt="곽연지"></th>
+        <th><img src="상단/13.png" alt="니엔"></th>
         <th><img src="상단/14.png" alt="박소현"onclick="openMemberWiki('박소현')"></th>
-        <th><img src="상단/15.png" alt="신위" onclick="openMemberWiki('신위')"></th>
-        <th><img src="상단/16.png" alt="마유" onclick="openMemberWiki('마유')"></th>
-        <th><img src="상단/17.png" alt="린" onclick="openMemberWiki('린')"></th>
-        <th><img src="상단/18.png" alt="주빈" onclick="openMemberWiki('주빈')"></th>
-        <th><img src="상단/19.png" alt="정하연" onclick="openMemberWiki('정하연')"></th>
-        <th><img src="상단/20.png" alt="박시온" onclick="openMemberWiki('박시온')"></th>
-        <th><img src="상단/21.png" alt="김채원" onclick="openMemberWiki('김채원')"></th>
+        <th><img src="상단/15.png" alt="신위"></th>
+        <th><img src="상단/16.png" alt="마유"></th>
+        <th><img src="상단/17.png" alt="린"></th>
+        <th><img src="상단/18.png" alt="주빈"></th>
+        <th><img src="상단/19.png" alt="정하연"></th>
+        <th><img src="상단/20.png" alt="박시온"></th>
+        <th><img src="상단/21.png" alt="김채원"></th>
         <th><img src="상단/22.png" alt="설린"onclick="openMemberWiki('설린')"></th>
-        <th><img src="상단/23.png" alt="서아" onclick="openMemberWiki('서아')"></th>
-        <th><img src="상단/24.png" alt="지연" onclick="openMemberWiki('지연')"></th>
+        <th><img src="상단/23.png" alt="서아"></th>
+        <th><img src="상단/24.png" alt="지연"></th>
+      </tr>
     </thead>
     <tbody>
       <!-- 윤서연과 다른 멤버들 간의 케미명 표시 -->
       <tr>
-        <th><img src="하단/1.png" alt="윤서연" onclick="openPersonDescription('윤서연')"></th>
+        <th><img src="하단/1.png" alt="윤서연"></th>
         <td style="background-color: #f0f0f0;"> <img src="상징로고/S1.png" alt=" S1.png"></td> 
         <td onclick="openChemistryName('윤서연', '윤서연과 정혜린의 케미명')">꼬꼬마즈</td>
         <td onclick="openChemistryName('윤서연','윤서연과 이지우의 케미명')">계란즈</td>
@@ -170,7 +82,7 @@ th img, td img {
         </tr>
       <!-- 정혜린과 다른 멤버들 간의 케미명 표시 -->
       <tr>
-        <th><img src="하단/2.png" alt="정혜린" onclick="openPersonDescription('정혜린')"></th>
+        <th><img src="하단/2.png" alt="정혜린"></th>
         <td onclick="openChemistryName('정혜린', '정혜린과 윤서연의 케미명')">꼬꼬마즈</td>
         <td style="background-color: #f0f0f0;"> <img src="상징로고/S2.png" alt=" S2.png"></td> 
         <td class="empty-cell"></td>
@@ -198,7 +110,7 @@ th img, td img {
       </tr>
       <!-- 이지우과 다른 멤버들 간의 케미명 표시 -->
      <tr>
-        <th><img src="하단/3.png" alt="이지우" onclick="openPersonDescription('이지우')"></th>
+        <th><img src="하단/3.png" alt="이지우"></th>
         <td onclick="openChemistryName('이지우', '이지우와 윤서연의 케미명')">계란즈</td>
         <td class="empty-cell"></td>
         <td style="background-color: #f0f0f0;"><img src="상징로고/S3.png" alt=" S3.png"></td> 
@@ -226,7 +138,7 @@ th img, td img {
       </tr>
      <!-- 김채연과 다른 멤버들 간의 케미명 표시 -->
      <tr>
-        <th><img src="하단/4.png" alt="김채연" onclick="openPersonDescription('김채연')"></th>
+        <th><img src="하단/4.png" alt="김채연"></th>
         <td onclick="openChemistryName('김채연', '김채연과 윤서연의 케미명')">뭉망즈</td>
         <td class="empty-cell"></td>
         <td onclick="openChemistryName('김채연','김채연과 이지우의 케미명')">민트즈</td>
@@ -254,7 +166,7 @@ th img, td img {
      </tr>
      <!-- 김유연과 다른 멤버들 간의 케미명 표시 -->	
      <tr>
-        <th><img src="하단/5.png" alt="김유연" onclick="openPersonDescription('김유연')"></th>
+        <th><img src="하단/5.png" alt="김유연"></th>
         <td onclick="openChemistryName('김유연', '김유연과 윤서연의 케미명')">뽀토즈</td>
         <td onclick="openChemistryName('김유연', '김유연과 정혜린의 케미명')">스고이즈</td>
         <td onclick="openChemistryName('김유연', '김유연과 이지우의 케미명')">방설즈</td>
@@ -282,7 +194,7 @@ th img, td img {
      </tr>
      <!-- 김수민과 다른 멤버들 간의 케미명 표시 -->
       <tr>
-        <th><img src="하단/6.png" alt="김수민" onclick="openPersonDescription('김수민')"></th>
+        <th><img src="하단/6.png" alt="김수민"></th>
         <td class="empty-cell"></td>
         <td onclick="openChemistryName('김수민', '김수민과 정혜린의 케미명')">대구즈</td>
         <td onclick="openChemistryName('김수민', '김수민과 이지우의 케미명')">데니즈</td>
@@ -310,7 +222,7 @@ th img, td img {
      </tr>
       <!-- 김나경과 다른 멤버들 간의 케미명 표시 -->
        <tr>
-        <th><img src="하단/7.png" alt="김나경" onclick="openPersonDescription('김나경')"></th>
+        <th><img src="하단/7.png" alt="김나경"></th>
         <td onclick="openChemistryName('김나경', '김나경과 윤서연의 케미명')">뽀냥즈</td>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>       
@@ -338,7 +250,7 @@ th img, td img {
      </tr>
      <!-- 공유빈과 다른 멤버들 간의 케미명 표시 -->
      <tr>
-        <th><img src="하단/8.png" alt="공유빈" onclick="openPersonDescription('공유빈')"></th>
+        <th><img src="하단/8.png" alt="공유빈"></th>
         <td onclick="openChemistryName('공유빈', '공유빈과 윤서연의 케미명')">뽀밤즈</td>
         <td onclick="openChemistryName('공유빈', '공유빈과 정혜린의 케미명')">왕눈즈</td>
         <td onclick="openChemistryName('공유빈', '공유빈과 이지우의 케미명')">찐친즈</td>       
@@ -366,7 +278,7 @@ th img, td img {
      </tr>
      <!-- 카에데과 다른 멤버들 간의 케미명 표시 -->
      <tr>
-        <th><img src="하단/9.png" alt="카에데" onclick="openPersonDescription('카에데')"></th>
+        <th><img src="하단/9.png" alt="카에데"></th>
         <td onclick="openChemistryName('카에데', '카에데와 윤서연의 케미명')">물떡즈</td>
         <td onclick="openChemistryName('카에데', '카에데와 정혜린의 케미명')">단내즈</td>
         <td class="empty-cell"></td>     
@@ -393,7 +305,7 @@ th img, td img {
         <td class="empty-cell"></td>
      </tr>
       <tr>
-        <th><img src="하단/10.png" alt="서다현" onclick="openPersonDescription('서다현')"></th>
+        <th><img src="하단/10.png" alt="서다현"></th>
         <td onclick="openChemistryName('서다현','서다현과 윤서연의 케미명')">열일즈<br>햄햄다즈</td>
         <td onclick="openChemistryName('서다현', '서다현과 정혜린의 케미명')">이모즈</td>
         <td class="empty-cell"></td>       
@@ -420,7 +332,7 @@ th img, td img {
         <td class="empty-cell"></td>
      </tr>
      <tr>
-        <th><img src="하단/11.png" alt="코토네" onclick="openPersonDescription('코토네')"></th>
+        <th><img src="하단/11.png" alt="코토네"></th>
         <td onclick="openChemistryName('코토네', '코토네와 윤서연의 케미명')">빼빼로즈</td>
         <td onclick="openChemistryName('코토네', '코토네와 정혜린의 케미명')">네네즈</td>
         <td onclick="openChemistryName('코토네', '코토네와 이지우의 케미명')">쥬또즈</td>
@@ -445,8 +357,9 @@ th img, td img {
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
         <td onclick="openChemistryName('코토네', '코토네와 지연의 케미명')">눕눕즈</td>
-  <tr>
-        <th><img src="하단/12.png" alt="곽연지" onclick="openPersonDescription('곽연지')"></th>
+     </tr>
+     <tr>
+        <th><img src="하단/12.png" alt="곽연지"></th>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
         <td onclick="openChemistryName('곽연지', '곽연지와 이지우의 케미명')">연두즈</td>
@@ -472,8 +385,8 @@ th img, td img {
         <td class="empty-cell"></td>
         <td onclick="openChemistryName('곽연지', '곽연지와 지연의 케미명')">이브즈</td>
      </tr>
-
-        <th><img src="하단/13.png" alt="니엔" onclick="openPersonDescription('니엔')"></th>
+     <tr>
+        <th><img src="하단/13.png" alt="니엔"></th>
         <td onclick="openChemistryName('니엔', '니엔과 윤서연의 케미명')">햄멍즈</td>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
@@ -500,7 +413,7 @@ th img, td img {
         <td class="empty-cell"></td>
      </tr>
       <tr>
-        <th><img src="하단/14.png" alt="박소현" onclick="openPersonDescription('박소현')"></th>
+        <th><img src="하단/14.png" alt="박소현"></th>
         <td onclick="openChemistryName('박소현', '박소현과 윤서연의 케미명')">최애즈</td>
         <td onclick="openChemistryName('박소현', '박소현과 정혜린의 케미명')">소리꾼즈</td>
         <td class="empty-cell"></td>
@@ -527,7 +440,7 @@ th img, td img {
         <td class="empty-cell"></td>
      </tr>
      <tr>
-        <th><img src="하단/15.png" alt="신위" onclick="openPersonDescription('신위')"></th>
+        <th><img src="하단/15.png" alt="신위"></th>
         <td onclick="openChemistryName('신위', '신위와 윤서연의 케미명')">ㅇㅅㅇ즈</td>
         <td onclick="openChemistryName('신위', '신위와 정혜린의 케미명')">청담동<br>사모님즈</td>
         <td class="empty-cell"></td>
@@ -554,7 +467,7 @@ th img, td img {
         <td class="empty-cell"></td>
      </tr>
      <tr>
-        <th><img src="하단/16.png" alt="마유" onclick="openPersonDescription('마유')"></th>
+        <th><img src="하단/16.png" alt="마유"></th>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
         <td onclick="openChemistryName('마유', '마유와 이지우의 케미명')">우유즈</td>
@@ -581,7 +494,7 @@ th img, td img {
         <td class="empty-cell"></td>
      </tr>
      <tr>
-        <th><img src="하단/17.png" alt="린" onclick="openPersonDescription('린')"></th>
+        <th><img src="하단/17.png" alt="린"></th>
         <td class="empty-cell"></td>
         <td onclick="openChemistryName('린', '린과 정혜린의 케미명')">사냥즈</td>
         <td class="empty-cell"></td>
@@ -608,7 +521,7 @@ th img, td img {
         <td onclick="openChemistryName('린', '린과 지연의 케미명')">잠미즈</td>
      </tr>
      <tr>
-        <th><img src="하단/18.png" alt="주빈" onclick="openPersonDescription('주빈')"></th>
+        <th><img src="하단/18.png" alt="주빈"></th>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
@@ -635,7 +548,7 @@ th img, td img {
         <td class="empty-cell"></td>
      </tr>
      <tr>
-        <th><img src="하단/19.png" alt="정하연" onclick="openPersonDescription('정하연')"></th>
+        <th><img src="하단/19.png" alt="정하연"></th>
         <td class="empty-cell"></td>
         <td onclick="openChemistryName('정하연', '정하연과 정혜린의 케미명')">정자매즈</td>
         <td class="empty-cell"></td>
@@ -662,7 +575,7 @@ th img, td img {
         <td class="empty-cell"></td>
      </tr>
      <tr>
-        <th><img src="하단/20.png" alt="박시온" onclick="openPersonDescription('박시온')"></th>
+        <th><img src="하단/20.png" alt="박시온"></th>
         <td onclick="openChemistryName('박시온', '박시온과 윤서연의 케미명')">빵냠즈</td>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
@@ -689,7 +602,7 @@ th img, td img {
         <td class="empty-cell"></td>
      </tr>
      <tr>
-        <th><img src="하단/21.png" alt="김채원" onclick="openPersonDescription('김채원')"></th>
+        <th><img src="하단/21.png" alt="김채원"></th>
         <td onclick="openChemistryName('김채원', '김채원과 윤서연의 케미명')">자몽샤베트</td>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
@@ -716,7 +629,7 @@ th img, td img {
         <td class="empty-cell"></td>
      </tr>
      <tr>
-        <th><img src="하단/22.png" alt="설린" onclick="openPersonDescription('설린')"></th>
+        <th><img src="하단/22.png" alt="설린"></th>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
@@ -743,7 +656,7 @@ th img, td img {
         <td class="empty-cell"></td>
      </tr>
      <tr>
-        <th><img src="하단/23.png" alt="서아" onclick="openPersonDescription('서아')"></th>
+        <th><img src="하단/23.png" alt="서아"></th>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
         <td class="empty-cell"></td>
@@ -770,7 +683,7 @@ th img, td img {
         <td onclick="openChemistryName('서아', '서아와 지연의 케미명')">클레어도준즈</td>
      </tr>
      <tr>
-        <th><img src="하단/24.png" alt="지연" onclick="openPersonDescription('지연')"></th>
+        <th><img src="하단/24.png" alt="지연"></th>
         <td onclick="openChemistryName('지연', '지연과 윤서연의 케미명')">서연즈</td>
         <td class="empty-cell"></td>
         <td onclick="openChemistryName('지연', '지연과 이지우의 케미명')">지크릿쥬쥬즈</td>
@@ -807,7 +720,7 @@ th img, td img {
       <div id="chemistryLinks"></div>
     </div>
   </div>
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 
 </body>
 </html>
