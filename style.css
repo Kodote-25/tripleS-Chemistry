@@ -305,20 +305,41 @@ tbody th {
   box-shadow: 2px 0 8px rgba(63, 42, 108, .08);
 }
 
+
+/* 케미명이 적힌 칸 */
 td:not(.empty-cell) {
   cursor: pointer;
-  background: var(--panel-bg);
+  color: #49336f;
+  background: #f1ebfc;
+  border-color: #ded2f2;
+  font-weight: 600;
 }
 
+/* 케미명 칸에 마우스를 올렸을 때 */
 td:not(.empty-cell):hover {
   position: relative;
   z-index: 1;
-  border-color: var(--accent);
-  background: var(--cell-hover);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent),
+  color: #38205f;
+  border-color: #a98ae5;
+  background: #e5d8fa;
+  box-shadow: 0 0 0 2px rgba(118, 81, 214, .18),
               0 5px 12px rgba(92, 53, 189, .12);
   transform: translateY(-1px);
 }
+
+/* 다크모드 */
+:root[data-theme="dark"] td:not(.empty-cell) {
+  color: #e7dcff;
+  background: #302641;
+  border-color: #51436f;
+}
+
+:root[data-theme="dark"] td:not(.empty-cell):hover {
+  color: #ffffff;
+  background: #493765;
+  border-color: #b49aff;
+}
+
 
 /* 멤버 상징 로고 칸: 현재 HTML의 인라인 배경색도 함께 처리 */
 td:has(img[src*="상징로고/"]),
