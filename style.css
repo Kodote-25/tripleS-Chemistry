@@ -338,19 +338,21 @@ td:has(img[src*="상징로고/"]) img {
   max-height: 90%;
 }
 
-/* 케미가 없는 칸은 기존처럼 검정색 유지 */
+
+/* 케미가 없는 칸 - 퍼플 테마 */
 .empty-cell {
-  background: #000 !important;
-  color: #000 !important;
-  border-color: #222 !important;
+  background: #e5def2 !important;
+  color: #e5def2 !important;
+  border-color: #d8cdea !important;
   cursor: default !important;
   box-shadow: none !important;
 }
 
+/* 다크모드 */
 :root[data-theme="dark"] .empty-cell {
-  background: #050505 !important;
-  color: #050505 !important;
-  border-color: #252525 !important;
+  background: #211a30 !important;
+  color: #211a30 !important;
+  border-color: #342847 !important;
 }
 
 /* 일부 특별 표시 셀 */
