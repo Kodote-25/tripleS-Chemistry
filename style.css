@@ -59,8 +59,21 @@ thead th:first-child { width: 54px; }
 tbody th { width: 54px; }
 td:not(.empty-cell) { cursor: pointer; }
 td:not(.empty-cell):hover { outline: 2px solid var(--accent); outline-offset: -2px; }
-.empty-cell { background: #000 !important; color: #000 !important; }
-:root[data-theme="dark"] .empty-cell { background: #050505 !important; }
+.empty-cell { background: #ffffff !important; color: #171717 !important; }
+:root[data-theme="dark"] .empty-cell { background: #050505 !important; color: #f2f2f5 !important; }
+
+/* 테마 전환 아이콘 버튼 */
+#themeToggle {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  line-height: 1;
+  border-radius: 50%;
+}
 td img { pointer-events: none; }
 .chemistry-match { background: #fff0a8 !important; color: #222 !important; }
 :root[data-theme="dark"] .chemistry-match { background: #66551d !important; color: #fff !important; }

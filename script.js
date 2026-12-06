@@ -47,8 +47,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const savedTheme = localStorage.getItem("tripleSTheme");
   if (savedTheme === "dark") document.documentElement.dataset.theme = "dark";
   const updateThemeButton = () => {
-    if (themeButton) themeButton.textContent =
-      document.documentElement.dataset.theme === "dark" ? "라이트모드" : "다크모드";
+    if (!themeButton) return;
+    const isDark = document.documentElement.dataset.theme === "dark";
+    // 현재 모드가 라이트면 달 아이콘(다크모드로 전환), 다크면 해 아이콘(라이트모드로 전환)
+    themeButton.textContent = isDark ? "☀️" : "🌙";
+    themeButton.setAttribute("aria-label", isDark ? "라이트모드로 전환" : "다크모드로 전환");
+    themeButton.setAttribute("title", isDark ? "라이트모드로 전환" : "다크모드로 전환");
   };
   updateThemeButton();
   themeButton?.addEventListener("click", () => {
